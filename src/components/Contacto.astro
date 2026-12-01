@@ -1,6 +1,6 @@
 ---
 import Cta from './Cta.astro';
-import Robot from './Robot.astro';
+import RobotTrompo from './RobotTrompo.astro';
 import { sitio } from '../datos/sitio';
 import { tonos } from '../lib/tonos';
 ---
@@ -17,7 +17,7 @@ import { tonos } from '../lib/tonos';
       </div>
     </div>
     <div class="robot-contacto">
-      <Robot id="robot-contacto" />
+      <RobotTrompo />
     </div>
   </div>
 </section>
@@ -29,7 +29,7 @@ import { tonos } from '../lib/tonos';
   .texto > p { color: var(--suave); font-size: clamp(17px, 1.5vw, 20px); max-width: 44ch; }
   .canales { display: grid; justify-items: start; gap: 16px; }
 
-  .robot-contacto { position: relative; width: min(220px, 56%); aspect-ratio: 360 / 420; margin: 0 auto; }
+  .robot-contacto { position: relative; width: min(280px, 72%); aspect-ratio: 420 / 500; margin: 0 auto; }
   .robot-contacto::before {
     content: '';
     position: absolute;
@@ -37,12 +37,12 @@ import { tonos } from '../lib/tonos';
     border-radius: 50%;
     background: radial-gradient(closest-side, rgb(212 238 94 / 0.12), transparent);
   }
-  .robot-contacto :global(.robot) { position: relative; width: 100%; height: 100%; }
+  .robot-contacto :global(.trompo) { position: relative; }
 
   @media (min-width: 760px) {
     .contacto { grid-template-columns: 1.3fr 0.7fr; }
   }
   @media (min-width: 960px) {
-    .robot-contacto { width: 100%; max-width: 280px; }
+    .robot-contacto { width: 100%; max-width: 380px; }
   }
 </style>

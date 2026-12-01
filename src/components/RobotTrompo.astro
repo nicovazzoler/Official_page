@@ -1,0 +1,99 @@
+---
+// El robot parado de cabeza, apoyado en la antena: gira como un trompo, se marea (con estrellitas) y guiña.
+// Está dibujado parado y dado vuelta con un rotate(180); las partes que se mueven las anima scripts/robot-trompo.ts.
+const espiral = (x: number) =>
+  `M${x} 131m0 0a2.5 2.5 0 0 1 5 0a5 5 0 0 1-10 0a7.5 7.5 0 0 1 15 0a10 10 0 0 1-20 0a12.5 12.5 0 0 1 25 0`;
+const estrella = 'M0-10L2.5-2.5L10 0L2.5 2.5L0 10L-2.5 2.5L-10 0L-2.5-2.5Z';
+---
+
+<svg class="trompo" viewBox="-30 -80 420 500" role="img" aria-label="Robot parado de cabeza girando como un trompo">
+  <defs>
+    <radialGradient id="trompo-piso" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#D4EE5E" stop-opacity=".32"></stop>
+      <stop offset="1" stop-color="#D4EE5E" stop-opacity="0"></stop>
+    </radialGradient>
+    <filter id="trompo-brilla" x="-1" y="-1" width="3" height="3">
+      <feGaussianBlur stdDeviation="3.5" result="b"></feGaussianBlur>
+      <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+    </filter>
+    <filter id="trompo-grano" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch" result="n"></feTurbulence>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.8 0 0 0 -.75" result="m"></feColorMatrix>
+      <feComposite in="m" in2="SourceGraphic" operator="in"></feComposite>
+    </filter>
+    <clipPath id="trompo-torso"><rect x="105" y="228" width="150" height="120" rx="28"></rect></clipPath>
+  </defs>
+
+  <ellipse class="sombra" cx="180" cy="404" rx="70" ry="9" fill="url(#trompo-piso)"></ellipse>
+  <!-- balanceo sobre la punta de la antena -->
+  <g class="balanceo">
+    <!-- giro de trompo: escala horizontal entre 1 y -1, que se lee como una vuelta en 3D -->
+    <g class="giro">
+      <g transform="rotate(180 180 211)">
+        <path d="M180 74V38" stroke="#E4DDCB" stroke-width="3.5" stroke-linecap="round"></path>
+        <circle cx="180" cy="30" r="9" fill="#D4EE5E" filter="url(#trompo-brilla)"></circle>
+        <path d="M72 134h20M268 134h20" stroke="#E4DDCB" stroke-width="3.5" stroke-linecap="round"></path>
+
+        <path class="pierna-izq" d="M140 340Q118 383 107 430" fill="none" stroke="#ECE6D8" stroke-width="3.5" stroke-linecap="round"></path>
+        <rect class="pie-izq" x="88" y="424" width="38" height="20" rx="10" fill="#C9C6BA"></rect>
+        <path class="pierna-der" d="M220 340Q242 383 253 430" fill="none" stroke="#ECE6D8" stroke-width="3.5" stroke-linecap="round"></path>
+        <rect class="pie-der" x="234" y="424" width="38" height="20" rx="10" fill="#E4DDCB"></rect>
+
+        <path class="brazo-izq" d="M108 262Q72 245 73 201" fill="none" stroke="#ECE6D8" stroke-width="3.5" stroke-linecap="round"></path>
+        <circle class="mano-izq" cx="73" cy="201" r="11" fill="#E8A55C"></circle>
+        <path class="brazo-der" d="M252 262Q288 245 287 201" fill="none" stroke="#ECE6D8" stroke-width="3.5" stroke-linecap="round"></path>
+        <circle class="mano-der" cx="287" cy="201" r="11" fill="#4FCDB4"></circle>
+
+        <rect x="158" y="206" width="44" height="26" rx="5" fill="#3A3A3F"></rect>
+        <g clip-path="url(#trompo-torso)">
+          <rect x="105" y="228" width="72.5" height="57.5" rx="6" fill="#DDB35C"></rect>
+          <rect x="182.5" y="228" width="72.5" height="57.5" rx="6" fill="#86B6F2"></rect>
+          <rect x="105" y="290.5" width="72.5" height="57.5" rx="6" fill="#C9C6BA"></rect>
+          <rect x="182.5" y="290.5" width="72.5" height="57.5" rx="6" fill="#4FCDB4"></rect>
+          <g fill="#000" fill-opacity=".28">
+            <circle cx="121" cy="243" r="2.6"></circle><circle cx="129" cy="243" r="2.6"></circle><circle cx="137" cy="243" r="2.6"></circle>
+            <circle cx="198.5" cy="243" r="2.6"></circle><circle cx="206.5" cy="243" r="2.6"></circle><circle cx="214.5" cy="243" r="2.6"></circle>
+            <circle cx="121" cy="305.5" r="2.6"></circle><circle cx="129" cy="305.5" r="2.6"></circle><circle cx="137" cy="305.5" r="2.6"></circle>
+            <circle cx="198.5" cy="305.5" r="2.6"></circle><circle cx="206.5" cy="305.5" r="2.6"></circle><circle cx="214.5" cy="305.5" r="2.6"></circle>
+            <rect x="118" y="254" width="42" height="3.6" rx="1.8"></rect><rect x="118" y="263" width="28" height="3.6" rx="1.8"></rect>
+            <rect x="195.5" y="254" width="42" height="3.6" rx="1.8"></rect><rect x="195.5" y="263" width="20" height="3.6" rx="1.8"></rect>
+            <rect x="118" y="316.5" width="42" height="3.6" rx="1.8"></rect><rect x="118" y="325.5" width="22" height="3.6" rx="1.8"></rect>
+            <rect x="195.5" y="316.5" width="42" height="3.6" rx="1.8"></rect><rect x="195.5" y="325.5" width="30" height="3.6" rx="1.8"></rect>
+          </g>
+        </g>
+        <rect x="105" y="228" width="150" height="120" rx="28" filter="url(#trompo-grano)" opacity=".2"></rect>
+
+        <rect x="92" y="72" width="176" height="136" rx="36" fill="#E4DDCB"></rect>
+        <rect x="92" y="72" width="176" height="136" rx="36" filter="url(#trompo-grano)" opacity=".28"></rect>
+        <!-- cara: se esconde cuando el giro lo pone de espaldas -->
+        <g class="cara">
+          <rect x="114" y="100" width="132" height="62" rx="31" fill="#0B0B0C"></rect>
+          <g class="ojos-normales" filter="url(#trompo-brilla)">
+            <ellipse class="ojo-izq" cx="153" cy="131" rx="11" ry="11" fill="#D4EE5E"></ellipse>
+            <ellipse class="ojo-der" cx="207" cy="131" rx="11" ry="11" fill="#D4EE5E"></ellipse>
+          </g>
+          <g class="ojos-mareados" fill="none" stroke="#D4EE5E" stroke-width="3.5" stroke-linecap="round" opacity="0">
+            <path class="espiral-izq" d={espiral(150)}></path>
+            <path class="espiral-der" d={espiral(204)}></path>
+          </g>
+          <path class="boca" d="M168 180q12 9 24 0" fill="none" stroke="#2B2A28" stroke-width="3.5" stroke-linecap="round"></path>
+          <path class="lengua" d="M178 184q0 14 7 14q7 0 7-14z" fill="#F07A8C" opacity="0"></path>
+        </g>
+      </g>
+    </g>
+    <!-- estrellitas que giran alrededor de la cabeza cuando está mareado -->
+    <g class="estrellas" opacity="0">
+      <path class="estrella" d={estrella} fill="#D4EE5E"></path>
+      <path class="estrella" d={estrella} fill="#FFC857"></path>
+      <path class="estrella" d={estrella} fill="#5EEAD4"></path>
+    </g>
+  </g>
+</svg>
+
+<script>
+  import '../scripts/robot-trompo';
+</script>
+
+<style>
+  .trompo { display: block; width: 100%; height: auto; overflow: visible; }
+</style>

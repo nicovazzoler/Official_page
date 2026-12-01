@@ -1,15 +1,14 @@
 ---
-// El robot de la marca. En la portada saluda; en contacto tiene los dos brazos abajo.
-// `id` hace únicos los filtros y degradés, porque el robot aparece dos veces en la página.
+// El robot de la marca que saluda en la portada.
+// `id` hace únicos los ids de filtros y degradés dentro de la página.
 // El saludo lo anima scripts/robot.ts.
 import { ARRIBA, boca, poseBrazo } from '../lib/brazo';
 
 interface Props {
   id: string;
-  saluda?: boolean;
   class?: string;
 }
-const { id, saluda = false, class: clase } = Astro.props;
+const { id, class: clase } = Astro.props;
 const ref = (nombre: string) => `${id}-${nombre}`;
 const url = (nombre: string) => `url(#${ref(nombre)})`;
 // Sin JavaScript (o con movimiento reducido) queda quieto en esta pose, con el brazo arriba.
@@ -19,9 +18,8 @@ const arriba = poseBrazo(ARRIBA.brazo, ARRIBA.antebrazo);
 <svg
   class:list={['robot', clase]}
   viewBox="0 0 360 420"
-  role={saluda ? 'img' : undefined}
-  aria-label={saluda ? 'Robot saludando' : undefined}
-  aria-hidden={saluda ? undefined : 'true'}
+  role="img"
+  aria-label="Robot saludando"
 >
   <defs>
     <radialGradient id={ref('piso')} cx=".5" cy=".5" r=".5">
@@ -53,19 +51,8 @@ const arriba = poseBrazo(ARRIBA.brazo, ARRIBA.antebrazo);
     <!-- brazos -->
     <path d="M108 262C82 264 72 296 76 332" fill="none" stroke="#ECE6D8" stroke-width="3.5" stroke-linecap="round"></path>
     <circle cx="76" cy="342" r="11" fill="#E8A55C"></circle>
-    {
-      saluda ? (
-        <g>
-          <path class="brazo-trazo" d={arriba.trazo} fill="none" stroke="#ECE6D8" stroke-width="3.5" stroke-linecap="round" />
-          <circle class="brazo-mano" cx={arriba.mano.x} cy={arriba.mano.y} r="11" fill="#4FCDB4" />
-        </g>
-      ) : (
-        <g>
-          <path d="M252 262C278 264 288 296 284 332" fill="none" stroke="#ECE6D8" stroke-width="3.5" stroke-linecap="round" />
-          <circle cx="284" cy="342" r="11" fill="#4FCDB4" />
-        </g>
-      )
-    }
+    <path class="brazo-trazo" d={arriba.trazo} fill="none" stroke="#ECE6D8" stroke-width="3.5" stroke-linecap="round"></path>
+    <circle class="brazo-mano" cx={arriba.mano.x} cy={arriba.mano.y} r="11" fill="#4FCDB4"></circle>
 
     <!-- cuello y torso de cuatro módulos -->
     <rect x="158" y="206" width="44" height="26" rx="5" fill="#3A3A3F"></rect>
@@ -96,7 +83,7 @@ const arriba = poseBrazo(ARRIBA.brazo, ARRIBA.antebrazo);
       <circle cx="153" cy="131" r="11" fill="#D4EE5E"></circle>
       <circle cx="207" cy="131" r="11" fill="#D4EE5E"></circle>
     </g>
-    <path class="boca" d={boca(saluda ? 1 : 0)} fill="none" stroke="#2B2A28" stroke-width="3.5" stroke-linecap="round"></path>
+    <path class="boca" d={boca(1)} fill="none" stroke="#2B2A28" stroke-width="3.5" stroke-linecap="round"></path>
     </g>
   </g>
 </svg>
