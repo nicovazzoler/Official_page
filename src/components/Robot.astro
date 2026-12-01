@@ -48,9 +48,12 @@ const url = (nombre: string) => `url(#${ref(nombre)})`;
     <circle cx="76" cy="342" r="11" fill="#E8A55C"></circle>
     {
       saluda ? (
-        <g class="saludo">
-          <path d="M252 262C282 260 300 238 304 206" fill="none" stroke="#ECE6D8" stroke-width="3.5" stroke-linecap="round" />
-          <circle cx="305" cy="195" r="11" fill="#4FCDB4" />
+        <g class="brazo">
+          <path d="M252 262C270 262 284 256 292 244" fill="none" stroke="#ECE6D8" stroke-width="3.5" stroke-linecap="round" />
+          <g class="antebrazo">
+            <path d="M292 244C298 230 302 214 304 199" fill="none" stroke="#ECE6D8" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="305" cy="188" r="11" fill="#4FCDB4" />
+          </g>
         </g>
       ) : (
         <g>
@@ -96,8 +99,13 @@ const url = (nombre: string) => `url(#${ref(nombre)})`;
   .robot { overflow: visible; }
   .cuerpo { animation: flota 4.2s ease-in-out infinite; }
   .piso { transform-origin: 180px 398px; animation: piso 4.2s ease-in-out infinite; }
-  /* El hombro derecho está en 252,262: el brazo gira desde ahí */
-  .saludo { transform-origin: 252px 262px; animation: saludo 4s ease-in-out infinite; }
+  /* Saludo con codo: el brazo entero sube un poco desde el hombro (252,262)
+     y el antebrazo con la mano se mueve de lado a lado desde el codo (292,244). */
+  .brazo { transform-origin: 252px 262px; animation: levanta 3.6s ease-in-out infinite; }
+  .antebrazo { transform-origin: 292px 244px; animation: saludo 3.6s ease-in-out infinite; }
+  /* Al pasar el mouse o tocarlo, saluda sin pausa */
+  .robot:hover .brazo { animation: none; transform: rotate(-4deg); }
+  .robot:hover .antebrazo { animation: saludo-seguido 0.7s ease-in-out infinite; }
   .ojos { transform-box: fill-box; transform-origin: center; animation: parpadeo 5.5s infinite; }
   .antena { animation: late 2.4s ease-in-out infinite; }
   .dato { transform-box: fill-box; transform-origin: left center; animation: dato 3.2s ease-in-out infinite; }
@@ -107,15 +115,22 @@ const url = (nombre: string) => `url(#${ref(nombre)})`;
 
   @keyframes flota { 50% { transform: translateY(-8px); } }
   @keyframes piso { 50% { transform: scaleX(0.82); opacity: 0.7; } }
-  /* Saluda durante el 60% del ciclo y descansa el resto */
+  /* Saluda tres veces en la primera mitad del ciclo y descansa el resto */
+  @keyframes levanta {
+    0%, 62%, 100% { transform: rotate(0); }
+    6%, 52% { transform: rotate(-4deg); }
+  }
   @keyframes saludo {
-    0%, 60%, 100% { transform: rotate(0); }
-    8% { transform: rotate(13deg); }
-    17% { transform: rotate(-8deg); }
-    26% { transform: rotate(13deg); }
-    35% { transform: rotate(-8deg); }
-    44% { transform: rotate(11deg); }
-    52% { transform: rotate(-3deg); }
+    0%, 6%, 56%, 100% { transform: rotate(0); }
+    14% { transform: rotate(-14deg); }
+    22% { transform: rotate(28deg); }
+    30% { transform: rotate(-14deg); }
+    38% { transform: rotate(28deg); }
+    46% { transform: rotate(-10deg); }
+  }
+  @keyframes saludo-seguido {
+    0%, 100% { transform: rotate(-14deg); }
+    50% { transform: rotate(28deg); }
   }
   @keyframes parpadeo { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
   @keyframes late { 50% { opacity: 0.45; } }
